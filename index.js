@@ -9,6 +9,7 @@ const workshop = [
 const list = document.getElementById('list')
 const showHint = document.getElementById('showHint');
 const categoryList = document.getElementById('categoryList')
+const categoryListMassege = document.getElementById('categoryListMassege')
 
 
 
@@ -16,7 +17,7 @@ function CreateList() {
     categoryList.innerHTML = ""
     const listValue = list.value
 
-    workshop.filter((ws) => {
+    workshop.filter((ws,index) => {
         if (listValue === "Творчество") {
             return ws.category === "Творчество"
         } else if (listValue === "Техника") {
@@ -24,15 +25,25 @@ function CreateList() {
         } else {
             return ws
         }
-    }).filter((ws) => {
+    }).filter((ws,index) => {
         if (showHint.checked) {
             return ws.places > 0
         } else {
             return ws
         }
-    }).forEach((ws) => {
+    }).forEach((ws,index) => {
         const item = document.createElement('li')
         item.textContent = `${ws.id} · ${ws.title} · ${ws.category} · ${ws.places} · ${ws.description}`
+        const Button = document.createElement('button')
+        Button.textContent = "Подробнее"
+        Button.addEventListener('click', () => {
+            workshop.find((works) => {
+                return works.id === ws.id
+            })
+            categoryListMassege.textContent = ws.title + ": " + ws.description
+        })
+        item.append(Button)
+
         categoryList.append(item)
     })
 }
