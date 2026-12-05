@@ -10,25 +10,32 @@ const list = document.getElementById('list')
 const showHint = document.getElementById('showHint');
 const categoryList = document.getElementById('categoryList')
 
+
+
 function CreateList() {
     categoryList.innerHTML = ""
+    const listValue = list.value
 
-    if (showHint.checked) {
-        workshop.filter((ws) => {
+    workshop.filter((ws) => {
+        if (listValue === "Творчество") {
+            return ws.category === "Творчество"
+        } else if (listValue === "Техника") {
+            return ws.category === "Техника"
+        } else {
+            return ws
+        }
+    }).filter((ws) => {
+        if (showHint.checked) {
             return ws.places > 0
-        }).forEach((ws) => {
-            const item = document.createElement('li')
-            item.textContent = `${ws.id} · ${ws.title} · ${ws.category} · ${ws.places} · ${ws.description}`
-            categoryList.append(item);
-        }) 
-        console.log(1)
-    } else {
-        workshop.forEach((ws) => {
-            const item = document.createElement('li')
-            item.textContent = `${ws.id} · ${ws.title} · ${ws.category} · ${ws.places} · ${ws.description}`
-            categoryList.append(item);
-        })
-        console.log(2)
-    }
+        } else {
+            return ws
+        }
+    }).forEach((ws) => {
+        const item = document.createElement('li')
+        item.textContent = `${ws.id} · ${ws.title} · ${ws.category} · ${ws.places} · ${ws.description}`
+        categoryList.append(item)
+    })
 }
 CreateList()
+list.addEventListener('change', CreateList)
+showHint.addEventListener('change', CreateList)
