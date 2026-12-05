@@ -8,6 +8,7 @@ const workshop = [
 
 const list = document.getElementById('list')
 const showHint = document.getElementById('showHint');
+const showHiiint = document.getElementById('showHiiint');
 const categoryList = document.getElementById('categoryList')
 const categoryListMassege = document.getElementById('categoryListMassege')
 const namelist = document.getElementById('namelist')
@@ -32,6 +33,12 @@ function CreateList() {
         } else {
             return ws
         }
+    }).map((ws,index) => {
+        if (showHiiint.checked) {
+            return ws.title
+        } else {
+            return ws
+        }
     }).forEach((ws,index) => {
         const item = document.createElement('li')
         item.textContent = `${ws.id} · ${ws.title} · ${ws.category} · ${ws.places} · ${ws.description}`
@@ -44,10 +51,10 @@ function CreateList() {
             categoryListMassege.textContent = ws.title + ": " + ws.description
         })
         item.append(Button)
-
         categoryList.append(item)
     })
 }
 CreateList()
 list.addEventListener('change', CreateList)
 showHint.addEventListener('change', CreateList)
+showHiiint.addEventListener('change', CreateList)
