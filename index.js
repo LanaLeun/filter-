@@ -10,6 +10,7 @@ const list = document.getElementById('list')
 const showHint = document.getElementById('showHint');
 const categoryList = document.getElementById('categoryList')
 const categoryListMassege = document.getElementById('categoryListMassege')
+const namelist = document.getElementById('namelist')
 
 
 
