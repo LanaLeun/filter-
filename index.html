@@ -10,16 +10,15 @@
 
 <body>
     <select id="list">
-        <option value="">Все категории</option>
+        <option value="Все">Все категории</option>
         <option value="Творчество">Творчество</option>
         <option value="Техника">Техника</option>
     </select>
-    <input type="checkbox" id="showHint">
-    <label class="checkbox" for="showHint">Есть места</label>
-    <input type="checkbox" id="showHiiint">
-    <label class="checkbox" for="showHiiint">Показать название</label>
-    <ul id="categoryList" class="categorylist"></ul>
+    <label><input type="checkbox" id="showHint"> Есть места</label>
+    <button id="showTitles">Показать названия</button>
+    <ul id="categoryList"></ul>
     <p id="categoryListMassege"></p>
+    <p id="namelist"></p>
 </body>
 
 </html>

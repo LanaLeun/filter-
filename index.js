@@ -7,54 +7,58 @@ const workshop = [
 ]
 
 const list = document.getElementById('list')
-const showHint = document.getElementById('showHint');
-const showHiiint = document.getElementById('showHiiint');
+const showHint = document.getElementById('showHint')
+const showTitles = document.getElementById('showTitles')
 const categoryList = document.getElementById('categoryList')
 const categoryListMassege = document.getElementById('categoryListMassege')
 const namelist = document.getElementById('namelist')
 
-
-
-function CreateList() {
-    categoryList.innerHTML = ""
+// Отбор событий: возвращает массив, ничего не рисует
+function getFiltered() {
     const listValue = list.value
-
-    workshop.filter((ws,index) => {
+    return workshop.filter((ws) => {
         if (listValue === "Творчество") {
             return ws.category === "Творчество"
         } else if (listValue === "Техника") {
             return ws.category === "Техника"
         } else {
             return ws
-        }
-    }).filter((ws,index) => {
-        if (showHint.checked) {
+        }}).filter((ws) => {
+            if (showHint.checked) {
             return ws.places > 0
         } else {
             return ws
-        }
-    }).map((ws,index) => {
-        if (showHiiint.checked) {
-            return ws.title
-        } else {
-            return ws
-        }
-    }).forEach((ws,index) => {
+        }})
+}
+function CreateList() {
+    categoryList.innerHTML = ""
+
+    getFiltered().forEach((ws) => {
         const item = document.createElement('li')
         item.textContent = `${ws.id} · ${ws.title} · ${ws.category} · ${ws.places} · ${ws.description}`
-        const Button = document.createElement('button')
-        Button.textContent = "Подробнее"
-        Button.addEventListener('click', () => {
-            workshop.find((works) => {
-                return works.id === ws.id
-            })
+
+        const button = document.createElement('button')
+        button.textContent = "Подробнее"
+        button.addEventListener('click', () => {
             categoryListMassege.textContent = ws.title + ": " + ws.description
         })
-        item.append(Button)
+
+        item.append(button)
         categoryList.append(item)
     })
 }
+
 CreateList()
+
 list.addEventListener('change', CreateList)
 showHint.addEventListener('change', CreateList)
-showHiiint.addEventListener('change', CreateList)
+
+showTitles.addEventListener('click', () => {
+    const titles = getFiltered().map((ws) => ws.title)
+
+    if (titles.length > 0) {
+        namelist.textContent = titles.join(", ")
+    } else {
+        namelist.textContent = "Мастер-классы не найдены"
+    }
+})
