@@ -13,7 +13,7 @@ const categoryList = document.getElementById('categoryList')
 const categoryListMassege = document.getElementById('categoryListMassege')
 const namelist = document.getElementById('namelist')
 
-// Отбор событий: возвращает массив, ничего не рисует
+
 function getFiltered() {
     const listValue = list.value
     return workshop.filter((ws) => {
